@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Desafio Bíblico - Marcos</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:linear-gradient(135deg,#1e3c72,#2a5298);
+color:white;
+text-align:center;
+}
+
+header{
+padding:25px;
+font-size:24px;
+font-weight:bold;
+}
+
+.card{
+background:white;
+color:#333;
+max-width:550px;
+margin:auto;
+margin-top:20px;
+padding:25px;
+border-radius:12px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+button{
+padding:12px;
+border:none;
+border-radius:8px;
+background:#3498db;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:15px;
+}
+
+button:hover{
+background:#2980b9;
+}
+
+input[type="text"]{
+padding:10px;
+width:80%;
+margin:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.capitulo{
+background:#f4f4f4;
+padding:15px;
+border-radius:10px;
+margin:15px 0;
+}
+
+.capitulo a{
+text-decoration:none;
+background:#27ae60;
+color:white;
+padding:10px 15px;
+border-radius:6px;
+display:inline-block;
+margin-top:8px;
+}
+
+.capitulo a:hover{
+background:#1e874b;
+}
+
+.estrelas{
+font-size:30px;
+color:gold;
+margin-top:10px;
+}
+
+.perguntas{
+text-align:left;
+margin-top:20px;
+}
+
+hr{
+margin:20px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+📖 Desafio Bíblico - Evangelho de Marcos
+</header>
+
+<!-- TELA INICIAL -->
+
+<div id="inicio" class="card">
+
+<h2>Bem-vindo!</h2>
+
+<p>
+Durante este mês vamos ler o Evangelho de Marcos.
+</p>
+
+<p>
+📖 Ler <b>3 capítulos por dia</b><br>
+❓ Responder perguntas<br>
+⭐ Ganhar uma estrela
+</p>
+
+<p>
+🏆 Quem completar todos os dias ganhará um prêmio no culto de jovens!
+</p>
+
+<button onclick="irLogin()">Começar</button>
+
+</div>
+
+<!-- LOGIN -->
+
+<div id="login" class="card" style="display:none">
+
+<h2>Entrar</h2>
+
+<input id="nome" type="text" placeholder="Digite seu nome">
+
+<br>
+
+<button onclick="entrar()">Entrar</button>
+
+</div>
+
+<!-- SISTEMA -->
+
+<div id="sistema" class="card" style="display:none">
+
+<h2 id="bemvindo"></h2>
+
+<h3>Capítulos de hoje</h3>
+
+<div class="capitulo">
+<h4>📖 Marcos 1</h4>
+<a href="https://www.bibliaon.com/marcos_1/" target="_blank">Ler capítulo</a>
+</div>
+
+<div class="capitulo">
+<h4>📖 Marcos 2</h4>
+<a href="https://www.bibliaon.com/marcos_2/" target="_blank">Ler capítulo</a>
+</div>
+
+<div class="capitulo">
+<h4>📖 Marcos 3</h4>
+<a href="https://www.bibliaon.com/marcos_3/" target="_blank">Ler capítulo</a>
+</div>
+
+<div class="perguntas">
+
+<h2>❓ Perguntas</h2>
+
+<h3>📖 Marcos 1</h3>
+
+<p>Quem batizou Jesus no rio Jordão?</p>
+
+<input type="radio" name="p1" value="0"> Pedro<br>
+<input type="radio" name="p1" value="1"> João Batista<br>
+<input type="radio" name="p1" value="0"> Tiago<br>
+
+<br>
+
+<p>O que aconteceu quando Jesus foi batizado?</p>
+
+<input type="radio" name="p2" value="1"> O Espírito Santo desceu como pomba<br>
+<input type="radio" name="p2" value="0"> Começou a chover<br>
+<input type="radio" name="p2" value="0"> O templo abriu<br>
+
+<hr>
+
+<h3>📖 Marcos 2</h3>
+
+<p>Como o paralítico chegou até Jesus?</p>
+
+<input type="radio" name="p3" value="1"> Desceram ele pelo telhado<br>
+<input type="radio" name="p3" value="0"> Ele entrou correndo<br>
+<input type="radio" name="p3" value="0"> Foi levado por soldados<br>
+
+<br>
+
+<p>O que Jesus disse ao paralítico primeiro?</p>
+
+<input type="radio" name="p4" value="1"> Seus pecados estão perdoados<br>
+<input type="radio" name="p4" value="0"> Levante e corra<br>
+<input type="radio" name="p4" value="0"> Vá para casa<br>
+
+<hr>
+
+<h3>📖 Marcos 3</h3>
+
+<p>O que Jesus curou no homem dentro da sinagoga?</p>
+
+<input type="radio" name="p5" value="1"> A mão ressequida<br>
+<input type="radio" name="p5" value="0"> A visão<br>
+<input type="radio" name="p5" value="0"> A perna<br>
+
+<br>
+
+<p>Quantos discípulos Jesus escolheu?</p>
+
+<input type="radio" name="p6" value="1"> 12<br>
+<input type="radio" name="p6" value="0"> 7<br>
+<input type="radio" name="p6" value="0"> 20<br>
+
+</div>
+
+<button onclick="confirmar()">Confirmar leitura do dia</button>
+
+<h3>⭐ Suas estrelas</h3>
+
+<div id="estrelas" class="estrelas"></div>
+
+</div>
+
+<script>
+
+let estrelas = 0
+
+function irLogin(){
+
+document.getElementById("inicio").style.display="none"
+document.getElementById("login").style.display="block"
+
+}
+
+function entrar(){
+
+let nome = document.getElementById("nome").value
+
+if(nome==""){
+alert("Digite seu nome")
+return
+}
+
+document.getElementById("login").style.display="none"
+document.getElementById("sistema").style.display="block"
+
+document.getElementById("bemvindo").innerText="Olá "+nome+"!"
+
+}
+
+function confirmar(){
+
+let respostas = document.querySelectorAll('input[type="radio"]:checked')
+
+if(respostas.length < 6){
+
+alert("Responda todas as perguntas!")
+
+return
+
+}
+
+let acertos = 0
+
+respostas.forEach(r => {
+
+if(r.value == "1"){
+acertos++
+}
+
+})
+
+if(acertos >= 5){
+
+estrelas++
+
+mostrarEstrelas()
+
+alert("🎉 Parabéns!\nVocê acertou "+acertos+" perguntas!\n\n⭐ Você ganhou uma estrela!\n\nAgora faça uma oração agradecendo a Deus pela Palavra.")
+
+}else{
+
+alert("😅 Você acertou apenas "+acertos+" perguntas.\n\nLeia novamente os capítulos!")
+
+}
+
+}
+
+function mostrarEstrelas(){
+
+let texto=""
+
+for(let i=0;i<estrelas;i++){
+
+texto+="⭐"
+
+}
+
+document.getElementById("estrelas").innerHTML=texto
+
+}
+
+</script>
+
+</body>
+
+</html>
